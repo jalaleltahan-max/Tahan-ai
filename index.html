@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>TAHAN AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d111b;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#171e2c;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #394153}
+.logo{color:#e8c477;font-size:25px;font-weight:bold}
+button{cursor:pointer}
+#lang{background:#30394b;color:white;border:1px solid #777;padding:10px;border-radius:10px}
+main{max-width:750px;margin:auto;padding:22px 16px}
+.hero{text-align:center;padding:25px 5px}
+.hero h1{color:#e8c477;font-size:34px}
+.hero p{color:#bbc3d2;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.service{background:#1a2232;color:white;border:1px solid #394153;border-radius:14px;padding:18px 10px;font-size:15px}
+.service.active{border:2px solid #e8c477;background:#293144}
+.panel{margin-top:20px;background:#192131;border:1px solid #394153;padding:16px;border-radius:18px}
+textarea{width:100%;min-height:130px;background:#0e1420;color:white;border:1px solid #47536a;border-radius:12px;padding:14px;font-size:16px;resize:vertical}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{padding:13px;border:0;border-radius:10px;font-weight:bold}
+#send{flex:1;background:#e8c477;color:#171717}
+#clear{background:#394153;color:white}
+#result{white-space:pre-wrap;background:#0e1420;padding:14px;border-radius:12px;margin-top:15px;line-height:1.7}
+.note{color:#aeb8ca;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#8490a5;padding:25px;font-size:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ TAHAN AI</div>
+<button id="lang" onclick="changeLang()">English</button>
+</header>
+<main>
+<section class="hero">
+<h1 id="title">مرحباً بك في TAHAN AI</h1>
+<p id="subtitle">ذكاء اصطناعي للجميع. أفكارك تبدأ من هنا.</p>
+</section>
+
+<div class="grid">
+<button class="service active" onclick="choose(this,'chat')" data-ar="💬 المحادثة الذكية" data-en="💬 AI Chat">💬 المحادثة الذكية</button>
+<button class="service" onclick="choose(this,'writing')" data-ar="✍️ كتابة المحتوى" data-en="✍️ Content Writing">✍️ كتابة المحتوى</button>
+<button class="service" onclick="choose(this,'marketing')" data-ar="📢 التسويق والإعلانات" data-en="📢 Marketing">📢 التسويق والإعلانات</button>
+<button class="service" onclick="choose(this,'business')" data-ar="💼 أفكار الأعمال" data-en="💼 Business Ideas">💼 أفكار الأعمال</button>
+<button class="service" onclick="choose(this,'translate')" data-ar="🌐 الترجمة" data-en="🌐 Translation">🌐 الترجمة</button>
+<button class="service" onclick="choose(this,'study')" data-ar="🎓 التعلم والشرح" data-en="🎓 Learning">🎓 التعلم والشرح</button>
+</div>
+
+<section class="panel">
+<h3 id="ask">كيف يمكنني مساعدتك؟</h3>
+<textarea id="prompt" placeholder="اكتب طلبك هنا..."></textarea>
+<div class="actions">
+<button id="clear" onclick="clearText()">مسح</button>
+<button id="send" onclick="sendRequest()">إرسال الطلب ←</button>
+</div>
+<div id="result" hidden></div>
+<p class="note" id="note">هذه النسخة واجهة أولية. سنربط محرك الذكاء الاصطناعي في المرحلة التالية.</p>
+</section>
+</main>
+<footer>© 2026 TAHAN AI · AI FOR EVERYONE</footer>
+
+<script>
+let language='ar';
+let selected='chat';
+
+function choose(button,service){
+ document.querySelectorAll('.service').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ selected=service;
+}
+
+function changeLang(){
+ language=language==='ar'?'en':'ar';
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ document.getElementById('lang').textContent=language==='ar'?'English':'العربية';
+ document.getElementById('title').textContent=language==='ar'?'مرحباً بك في TAHAN AI':'Welcome to TAHAN AI';
+ document.getElementById('subtitle').textContent=language==='ar'?'ذكاء اصطناعي للجميع. أفكارك تبدأ من هنا.':'AI for everyone. Your ideas start here.';
+ document.getElementById('ask').textContent=language==='ar'?'كيف يمكنني مساعدتك؟':'How can I help you?';
+ document.getElementById('prompt').placeholder=language==='ar'?'اكتب طلبك هنا...':'Write your request here...';
+ document.getElementById('clear').textContent=language==='ar'?'مسح':'Clear';
+ document.getElementById('send').textContent=language==='ar'?'إرسال الطلب ←':'Send request →';
+ document.getElementById('note').textContent=language==='ar'?'هذه نسخة واجهة أولية. سنربط محرك الذكاء الاصطناعي في المرحلة التالية.':'This is an initial interface. We will connect the AI engine in the next stage.';
+ document.querySelectorAll('.service').forEach(b=>b.textContent=b.dataset[language]);
+}
+
+function clearText(){
+ document.getElementById('prompt').value='';
+ document.getElementById('result').hidden=true;
+}
+
+function sendRequest(){
+ let prompt=document.getElementById('prompt').value.trim();
+ let result=document.getElementById('result');
+ result.hidden=false;
+ if(!prompt){
+  result.textContent=language==='ar'?'اكتب طلبك أولاً.':'Please enter your request.';
+  return;
+ }
+ result.textContent=language==='ar'
+ ?'تم تسجيل طلبك بنجاح في النسخة التجريبية. سنربط محرك الذكاء الاصطناعي لتوليد الإجابات في المرحلة التالية.'
+ :'Your request was received in this prototype. An AI engine will be connected in the next stage.';
+}
+</script>
+</body>
+</html>
